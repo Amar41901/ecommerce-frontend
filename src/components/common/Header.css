@@ -1,0 +1,467 @@
+
+/* ========================================
+   AMAROKART HEADER
+======================================== */
+
+.header {
+  width: 100%;
+  background-color: #ffffff;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.header-container {
+  max-width: 1400px;
+  min-height: 80px;
+  margin: 0 auto;
+  padding: 12px 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+/* ========================================
+   LOGO
+======================================== */
+
+.header-logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  flex-shrink: 0;
+}
+
+.logo-image {
+  width: 165px;
+  height: 55px;
+  object-fit: contain;
+}
+
+/* ========================================
+   NAVIGATION
+======================================== */
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.header-nav a {
+  position: relative;
+  color: #142b52;
+  font-size: 15px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+.header-nav a:hover,
+.header-nav a.active {
+  color: #ff8a00;
+}
+
+.header-nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -7px;
+  width: 0;
+  height: 2px;
+  background-color: #ff8a00;
+  transition: width 0.3s ease;
+}
+
+.header-nav a:hover::after,
+.header-nav a.active::after {
+  width: 100%;
+}
+
+.mobile-dashboard-link {
+  display: none;
+}
+
+/* ========================================
+   SEARCH BAR
+======================================== */
+
+.header-search {
+  display: flex;
+  align-items: center;
+  width: 260px;
+  height: 42px;
+  background-color: #f4f6fa;
+  border: 1px solid #e2e7ef;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.header-search input {
+  flex: 1;
+  min-width: 0;
+  height: 100%;
+  padding: 0 12px;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #142b52;
+  font-size: 13px;
+}
+
+.header-search input::placeholder {
+  color: #8b95a5;
+}
+
+.header-search button {
+  width: 43px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background-color: #ff8a00;
+  color: #ffffff;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.header-search button:hover {
+  background-color: #e87900;
+}
+
+/* ========================================
+   HEADER ACTIONS
+======================================== */
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Cart */
+
+.cart-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #142b52;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+.cart-link:hover {
+  color: #ff8a00;
+}
+
+.cart-count {
+  position: absolute;
+  top: -11px;
+  left: 13px;
+  min-width: 19px;
+  height: 19px;
+  padding: 0 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background-color: #ff8a00;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 700;
+}
+
+/* Login and Register */
+
+.auth-buttons {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.login-btn,
+.register-btn {
+  padding: 10px 17px;
+  border-radius: 7px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+
+.login-btn {
+  color: #142b52;
+  border: 1px solid #142b52;
+}
+
+.login-btn:hover {
+  background-color: #142b52;
+  color: #ffffff;
+}
+
+.register-btn {
+  color: #ffffff;
+  background-color: #ff8a00;
+  border: 1px solid #ff8a00;
+}
+
+.register-btn:hover {
+  background-color: #e87900;
+  border-color: #e87900;
+}
+
+/* ========================================
+   PROFILE DROPDOWN
+======================================== */
+
+.profile-container {
+  position: relative;
+}
+
+.profile-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid #e2e7ef;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #142b52;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.profile-btn:hover {
+  border-color: #ff8a00;
+  color: #ff8a00;
+}
+
+.profile-dropdown {
+  position: absolute;
+  top: calc(100% + 12px);
+  right: 0;
+  width: 240px;
+  padding: 10px;
+  background-color: #ffffff;
+  border: 1px solid #e9edf3;
+  border-radius: 10px;
+  box-shadow: 0 8px 25px rgba(20, 43, 82, 0.14);
+  animation: dropdownFade 0.2s ease;
+}
+
+@keyframes dropdownFade {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.profile-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  padding: 12px;
+  color: #142b52;
+}
+
+.profile-info strong {
+  font-size: 15px;
+}
+
+.profile-info small {
+  color: #7b8492;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.user-role {
+  width: fit-content;
+  padding: 4px 9px;
+  border-radius: 20px;
+  background-color: #fff1df;
+  color: #e87900;
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: capitalize;
+}
+
+.dropdown-divider {
+  height: 1px;
+  margin: 7px 0;
+  background-color: #edf0f4;
+}
+
+.profile-dropdown a,
+.logout-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #142b52;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.profile-dropdown a:hover {
+  background-color: #f4f6fa;
+  color: #ff8a00;
+}
+
+.logout-btn {
+  color: #dc3545;
+}
+
+.logout-btn:hover {
+  background-color: #fff0f0;
+}
+
+/* ========================================
+   MOBILE MENU
+======================================== */
+
+.mobile-menu-btn {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  color: #142b52;
+  cursor: pointer;
+}
+
+/* ========================================
+   TABLET RESPONSIVENESS
+======================================== */
+
+@media (max-width: 1100px) {
+  .header-container {
+    gap: 15px;
+  }
+
+  .header-nav {
+    gap: 15px;
+  }
+
+  .header-search {
+    width: 200px;
+  }
+
+  .logo-image {
+    width: 135px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 850px) {
+  .header-container {
+    min-height: 70px;
+    flex-wrap: wrap;
+    padding: 10px 4%;
+  }
+
+  .header-nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 20px 5%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+    background-color: #ffffff;
+    border-top: 1px solid #edf0f4;
+    box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+  }
+
+  .header-nav.active {
+    display: flex;
+  }
+
+  .mobile-dashboard-link {
+    display: block;
+  }
+
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .header-search {
+    order: 3;
+    width: 100%;
+    height: 40px;
+  }
+
+  .header-actions {
+    gap: 12px;
+  }
+}
+
+/* ========================================
+   SMALL MOBILE SCREENS
+======================================== */
+
+@media (max-width: 480px) {
+  .logo-image {
+    width: 115px;
+    height: 45px;
+  }
+
+  .header-container {
+    gap: 8px;
+  }
+
+  .header-actions {
+    gap: 9px;
+  }
+
+  .cart-link span:not(.cart-count) {
+    display: none;
+  }
+
+  .profile-btn {
+    padding: 8px;
+  }
+
+  .profile-btn span {
+    display: none;
+  }
+
+  .auth-buttons {
+    gap: 6px;
+  }
+
+  .login-btn,
+  .register-btn {
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+
+  .profile-dropdown {
+    right: -35px;
+  }
+}
